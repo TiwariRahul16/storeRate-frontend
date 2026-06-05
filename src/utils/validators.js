@@ -1,7 +1,7 @@
 export const validators = {
     name: (value) => {
         if (!value) return "Name is required";
-        if (value.length < 20) return "Name must be at least 20 characters";
+        if (value.length < 20) return "Name must be at least 3 characters";
         if (value.length > 60) return "Name cannot exceed 60 characters";
         return null;
     },
@@ -17,8 +17,9 @@ export const validators = {
         if (!value) return "Password is required";
         if (value.length < 8 || value.length > 16)
             return "Password must be 8–16 characters";
-        if (!/[A-Z]/.test(value)) return "Password must include at least one uppercase letter";
-        if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(value))
+        if (!/[A-Z]/.test(value))
+            return "Password must include at least one uppercase letter";
+        if (!/[!@#$%^&*]/.test(value))
             return "Password must include at least one special character";
         return null;
     },
